@@ -1,0 +1,121 @@
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-logo {
+  font-size: 18px;
+  font-weight: bold;
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.header-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.header-link {
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #555;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.header-link:hover {
+  color: #333;
+}
+
+.header-link.active {
+  text-decoration: underline;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-user {
+  font-size: 13px;
+  color: #666;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+.login-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 320px;
+  padding: 24px;
+}
+
+.login-title {
+  font-size: 20px;
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+.login-card .form-input { padding: 8px 10px; }
+.login-card .btn-primary {
+  padding: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.queue-list { display: flex; flex-direction: column; gap: 8px; }
+.queue-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 12px 16px;
+}
+.queue-card-token { min-width: 50px; text-align: center; }
+.token-number { font-size: 16px; font-weight: bold; color: #333; }
+.queue-card-info { flex: 1; }
+.queue-patient-name { font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+.queue-meta { font-size: 12px; color: #666; }
+.queue-card-actions { flex-shrink: 0; }
+.queue-actions { display: flex; gap: 6px; }
+
+@media (max-width: 600px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .queue-card { flex-wrap: wrap; }
+  .header-nav { flex-wrap: wrap; }
+  .header-left { flex-wrap: wrap; }
+}
