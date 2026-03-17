@@ -1,10 +1,6 @@
 import { useState, useEffect } from "react";
 import api from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
-import PeopleIcon from "@mui/icons-material/People";
-import PersonAddIcon from "@mui/icons-material/PersonAdd";
-import CloseIcon from "@mui/icons-material/Close";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 
 const AdminUsers = () => {
   const { user: authUser } = useAuth();
@@ -65,21 +61,28 @@ const AdminUsers = () => {
     return <span>{role}</span>;
   };
 
-  if (loading) return <div className="loading-screen"><div className="spinner"></div><p>Loading users...</p></div>;
+  if (loading) {
+    return (
+      <div className="loading-screen">
+        <div className="spinner"></div>
+        <p>Loading users...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="page-compact">
       <div className="page-header">
         <div>
-          <h1><PeopleIcon style={{ verticalAlign: "middle", marginRight: 6, fontSize: 18 }} />User Management</h1>
-          <p>{users.length} users in clinic</p>
+          <h1>User management</h1>
+          <p>{users.length} users in this clinic</p>
         </div>
         <button className="btn btn-primary btn-sm" onClick={() => setShowModal(true)}>
-          <PersonAddIcon fontSize="small" /> Create User
+          Create user
         </button>
       </div>
 
-      {error && <div className="alert alert-error"><WarningAmberIcon fontSize="small" /> {error}</div>}
+      {error && <div className="alert alert-error">{error}</div>}
 
       <div className="table-wrap table-compact">
         <table>
@@ -108,11 +111,11 @@ const AdminUsers = () => {
         <div className="modal-overlay" onClick={() => setShowModal(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h2>Create New User</h2>
-              <button className="modal-close" onClick={() => setShowModal(false)}><CloseIcon fontSize="small" /></button>
+              <h2>Create new user</h2>
+              <button className="modal-close" onClick={() => setShowModal(false)}>×</button>
             </div>
 
-            {formError && <div className="alert alert-error"><WarningAmberIcon fontSize="small" /> {formError}</div>}
+            {formError && <div className="alert alert-error">{formError}</div>}
 
             <form onSubmit={handleCreate}>
               <div className="form-group">

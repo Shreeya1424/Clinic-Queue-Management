@@ -102,23 +102,23 @@ const ReceptionistQueue = () => {
     <div>
       <div className="page-header">
         <div>
-          <h1>Daily Queue</h1>
+          <h1>Daily queue</h1>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div>
-            <label className="form-label" style={{ marginBottom: 6, fontSize: 16, fontWeight: 500 }}>Select appointment date</label>
-            <input
-              type="date"
-              className="form-input"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              style={{ width: 200, padding: "10px 12px", fontSize: 16 }}
-            />
-          </div>
+        <div>
+          <label className="form-label">Appointment date</label>
+          <input
+            type="date"
+            className="form-input"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+          />
         </div>
       </div>
-      <div style={{ marginBottom: 16, padding: "16px 20px", background: "#fff", border: "1px solid #ddd", borderRadius: 4, fontSize: 18, color: "#333", fontWeight: 500 }}>
-        Total: {counts.total} | Waiting: {counts.waiting} | In Progress: {counts.inProgress} | Done: {counts.done}
+
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div>
+          <strong>Summary:</strong> Total {counts.total}, waiting {counts.waiting}, in progress {counts.inProgress}, done {counts.done}
+        </div>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}

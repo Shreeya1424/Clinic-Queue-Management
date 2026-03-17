@@ -1,10 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../../services/api";
-import DescriptionIcon from "@mui/icons-material/Description";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 
 const AddReport = () => {
   const { appointmentId } = useParams();
@@ -46,17 +42,17 @@ const AddReport = () => {
     <div>
       <div className="page-header">
         <div>
-          <h1><DescriptionIcon style={{ verticalAlign: "middle", marginRight: 8 }} />Add Report</h1>
+          <h1>Add report</h1>
           <p>Appointment #{appointmentId}</p>
         </div>
         <button className="btn btn-secondary" onClick={() => navigate("/doctor/queue")}>
-          <ArrowBackIcon fontSize="small" /> Back
+          Back to queue
         </button>
       </div>
 
       <div className="card" style={{ maxWidth: 600 }}>
-        {error && <div className="alert alert-error"><WarningAmberIcon fontSize="small" /> {error}</div>}
-        {success && <div className="alert alert-success"><CheckCircleOutlineIcon fontSize="small" /> {success}</div>}
+        {error && <div className="alert alert-error">{error}</div>}
+        {success && <div className="alert alert-success">{success}</div>}
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">

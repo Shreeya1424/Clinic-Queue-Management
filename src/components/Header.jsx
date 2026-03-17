@@ -36,7 +36,7 @@ const Header = () => {
   return (
     <header className="top-header">
       <div className="header-left">
-        <NavLink to={logoTo} className="header-logo">CMS</NavLink>
+        <NavLink to={logoTo} className="header-logo">csm_frontend</NavLink>
         <nav className="header-nav">
           {items.map((item) => (
             <NavLink

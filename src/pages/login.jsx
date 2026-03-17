@@ -44,7 +44,7 @@ const Login = () => {
   return (
     <div className="login-container">
       <div className="login-card">
-        <h1 className="login-title">CSM Login</h1>
+        <h1 className="login-title">Sign in</h1>
 
         {error && <div className="alert alert-error">{error}</div>}
 

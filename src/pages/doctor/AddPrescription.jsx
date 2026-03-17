@@ -1,12 +1,6 @@
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../../services/api";
-import MedicationIcon from "@mui/icons-material/Medication";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 
 const emptyMedicine = { name: "", dosage: "", duration: "" };
 
@@ -67,27 +61,26 @@ const AddPrescription = () => {
     <div>
       <div className="page-header">
         <div>
-          <h1><MedicationIcon style={{ verticalAlign: "middle", marginRight: 8 }} />Add Prescription</h1>
+          <h1>Add prescription</h1>
           <p>Appointment #{appointmentId}</p>
         </div>
         <button className="btn btn-secondary" onClick={() => navigate("/doctor/queue")}>
-          <ArrowBackIcon fontSize="small" /> Back
+          Back to queue
         </button>
       </div>
 
       <div className="card" style={{ maxWidth: 700 }}>
-        {error && <div className="alert alert-error"><WarningAmberIcon fontSize="small" /> {error}</div>}
-        {success && <div className="alert alert-success"><CheckCircleOutlineIcon fontSize="small" /> {success}</div>}
+        {error && <div className="alert alert-error">{error}</div>}
+        {success && <div className="alert alert-success">{success}</div>}
 
         <form onSubmit={handleSubmit}>
           <div style={{ marginBottom: 20 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-              <label className="form-label" style={{ margin: 0, fontSize: "0.95rem", fontWeight: 600 }}>
-                <MedicationIcon fontSize="small" style={{ verticalAlign: "middle", marginRight: 4 }} />
+              <label className="form-label" style={{ margin: 0 }}>
                 Medicines
               </label>
               <button type="button" className="btn btn-sm btn-outline" onClick={addMedicine}>
-                <AddCircleOutlineIcon fontSize="small" /> Add Medicine
+                Add medicine
               </button>
             </div>
 
@@ -95,19 +88,14 @@ const AddPrescription = () => {
               <div
                 key={index}
                 style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr 1fr auto",
-                  gap: 10,
-                  marginBottom: 10,
-                  padding: 14,
-                  background: "var(--gray-50)",
-                  borderRadius: "var(--radius)",
-                  border: "1px solid var(--gray-200)",
-                  alignItems: "end",
+                  border: "1px solid #ddd",
+                  borderRadius: 4,
+                  padding: 12,
+                  marginBottom: 8,
                 }}
               >
-                <div>
-                  <label className="form-label">Medicine Name</label>
+                <div className="form-group">
+                  <label className="form-label">Medicine name</label>
                   <input
                     className="form-input"
                     placeholder="e.g. Paracetamol"
@@ -115,7 +103,7 @@ const AddPrescription = () => {
                     onChange={(e) => updateMedicine(index, "name", e.target.value)}
                   />
                 </div>
-                <div>
+                <div className="form-group">
                   <label className="form-label">Dosage</label>
                   <input
                     className="form-input"
@@ -124,7 +112,7 @@ const AddPrescription = () => {
                     onChange={(e) => updateMedicine(index, "dosage", e.target.value)}
                   />
                 </div>
-                <div>
+                <div className="form-group">
                   <label className="form-label">Duration</label>
                   <input
                     className="form-input"
@@ -133,16 +121,17 @@ const AddPrescription = () => {
                     onChange={(e) => updateMedicine(index, "duration", e.target.value)}
                   />
                 </div>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-danger"
-                  onClick={() => removeMedicine(index)}
-                  disabled={medicines.length === 1}
-                  style={{ marginBottom: 2 }}
-                  title="Remove"
-                >
-                  <DeleteOutlineIcon fontSize="small" />
-                </button>
+                <div style={{ textAlign: "right" }}>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-danger"
+                    onClick={() => removeMedicine(index)}
+                    disabled={medicines.length === 1}
+                    title="Remove"
+                  >
+                    Remove
+                  </button>
+                </div>
               </div>
             ))}
           </div>

@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../services/api";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 
 const BookAppointment = () => {
   const [date, setDate] = useState("");
@@ -41,14 +38,14 @@ const BookAppointment = () => {
     <div>
       <div className="page-header">
         <div>
-          <h1><CalendarMonthIcon style={{ verticalAlign: "middle", marginRight: 8 }} />Book Appointment</h1>
-          <p>Schedule a new clinic visit</p>
+          <h1>Book appointment</h1>
+          <p>Schedule a new clinic visit.</p>
         </div>
       </div>
 
       <div className="card" style={{ maxWidth: 520 }}>
-        {error && <div className="alert alert-error"><WarningAmberIcon fontSize="small" /> {error}</div>}
-        {success && <div className="alert alert-success"><CheckCircleOutlineIcon fontSize="small" /> {success}</div>}
+        {error && <div className="alert alert-error">{error}</div>}
+        {success && <div className="alert alert-success">{success}</div>}
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">

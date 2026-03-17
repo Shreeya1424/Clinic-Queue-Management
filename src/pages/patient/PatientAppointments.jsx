@@ -1,11 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import api from "../../services/api";
-import EventNoteIcon from "@mui/icons-material/EventNote";
-import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 
 const PatientAppointments = () => {
   const [appointments, setAppointments] = useState([]);
@@ -27,30 +22,44 @@ const PatientAppointments = () => {
   }, []);
 
   const statusBadge = (status) => {
-    const map = { queued: "badge-info", waiting: "badge-warning", in_progress: "badge-primary", done: "badge-success", skipped: "badge-gray" };
-    return <span className={`badge ${map[status?.toLowerCase()] || "badge-gray"}`}>{status}</span>;
+    const s = status?.toLowerCase();
+    const map = {
+      queued: "badge-info",
+      waiting: "badge-warning",
+      in_progress: "badge-primary",
+      done: "badge-success",
+      skipped: "badge-gray",
+    };
+    const label = status || "—";
+    return <span className={`badge ${map[s] || "badge-gray"}`}>{label}</span>;
   };
 
-  if (loading) return <div className="loading-screen"><div className="spinner"></div><p>Loading appointments...</p></div>;
+  if (loading) {
+    return (
+      <div className="loading-screen">
+        <div className="spinner"></div>
+        <p>Loading appointments...</p>
+      </div>
+    );
+  }
 
   return (
     <div>
       <div className="page-header">
         <div>
-          <h1><EventNoteIcon style={{ verticalAlign: "middle", marginRight: 8 }} />My Appointments</h1>
+          <h1>My appointments</h1>
           <p>{appointments.length} appointment(s)</p>
         </div>
         <Link to="/appointments/book" className="btn btn-primary">
-          <AddCircleOutlineIcon fontSize="small" /> Book Appointment
+          Book appointment
         </Link>
       </div>
 
-      {error && <div className="alert alert-error"><WarningAmberIcon fontSize="small" /> {error}</div>}
+      {error && <div className="alert alert-error">{error}</div>}
 
       {appointments.length === 0 ? (
         <div className="card">
           <div className="empty-state">
-            <div className="empty-icon"><CalendarMonthIcon style={{ fontSize: 48, color: "var(--gray-300)" }} /></div>
             <h3>No appointments yet</h3>
             <p>Book your first appointment to get started.</p>
           </div>
@@ -76,7 +85,7 @@ const PatientAppointments = () => {
                   <td>{statusBadge(apt.status)}</td>
                   <td>
                     <Link to={`/appointments/${apt.id || apt._id}`} className="btn btn-sm btn-secondary">
-                      <VisibilityIcon fontSize="small" /> View
+                      View
                     </Link>
                   </td>
                 </tr>

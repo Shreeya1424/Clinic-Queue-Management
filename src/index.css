@@ -1,18 +1,18 @@
 :root {
-  --primary: #0066cc;
-  --primary-bg: #e6f3ff;
-  --accent: #5555aa;
-  --accent-bg: #eee;
-  --warning: #856404;
-  --warning-bg: #fff3cd;
-  --info: #0c5460;
-  --info-bg: #d1ecf1;
-  --success: #155724;
-  --success-bg: #d4edda;
-  --gray-50: #f9f9f9;
-  --gray-200: #ddd;
-  --gray-300: #ddd;
-  --gray-400: #999;
+  --primary: #2f5e9c;
+  --primary-bg: #ecf1fb;
+  --accent: #5c5c5c;
+  --accent-bg: #f3f3f3;
+  --warning: #a35b00;
+  --warning-bg: #fff4db;
+  --info: #145c74;
+  --info-bg: #e2f2f7;
+  --success: #1c6b3d;
+  --success-bg: #ddf3e5;
+  --gray-50: #fafafa;
+  --gray-200: #e1e1e1;
+  --gray-300: #c7c7c7;
+  --gray-400: #8a8a8a;
   --radius: 4px;
 }
 
@@ -23,10 +23,10 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 14px;
-  color: #333;
-  background: #f5f5f5;
+  color: #222;
+  background: #ffffff;
   line-height: 1.5;
 }
 
@@ -35,7 +35,7 @@ body {
 }
 
 a {
-  color: #0066cc;
+  color: var(--primary);
   text-decoration: none;
 }
 a:hover { text-decoration: underline; }
@@ -45,34 +45,34 @@ a:hover { text-decoration: underline; }
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 8px 16px;
-  border: 1px solid #ccc;
+  padding: 7px 14px;
+  border: 1px solid #c4c4c4;
   border-radius: 4px;
-  font-size: 14px;
+  font-size: 13px;
   cursor: pointer;
-  background: #fff;
+  background: #f8f8f8;
 }
 .btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 .btn-primary {
-  background: #0066cc;
+  background: var(--primary);
   color: #fff;
-  border-color: #0066cc;
+  border-color: var(--primary);
 }
-.btn-primary:hover:not(:disabled) { background: #0052a3; }
+.btn-primary:hover:not(:disabled) { background: #254872; }
 .btn-secondary {
-  background: #eee;
+  background: #ffffff;
   color: #333;
 }
-.btn-secondary:hover:not(:disabled) { background: #ddd; }
+.btn-secondary:hover:not(:disabled) { background: #f2f2f2; }
 .btn-plain {
-  background: #fff;
+  background: #ffffff;
   color: #333;
-  border: 1px solid #999;
+  border: 1px solid #b0b0b0;
 }
-.btn-plain:hover:not(:disabled) { background: #f5f5f5; }
+.btn-plain:hover:not(:disabled) { background: #f6f6f6; }
 .btn-danger { background: #cc0000; color: #fff; border-color: #cc0000; }
 .btn-danger:hover:not(:disabled) { background: #a30000; }
 .btn-success { background: #28a745; color: #fff; border-color: #28a745; }
@@ -105,7 +105,9 @@ a:hover { text-decoration: underline; }
   border: 1px solid #ddd;
   border-radius: 4px;
   padding: 16px;
-  margin-bottom: 16px;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 16px;
 }
 .card-header {
   margin-bottom: 12px;

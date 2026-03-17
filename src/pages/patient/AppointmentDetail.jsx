@@ -1,12 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import api from "../../services/api";
-import EventNoteIcon from "@mui/icons-material/EventNote";
-import MedicationIcon from "@mui/icons-material/Medication";
-import DescriptionIcon from "@mui/icons-material/Description";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import InboxIcon from "@mui/icons-material/Inbox";
 
 const AppointmentDetail = () => {
   const { id } = useParams();
@@ -29,12 +23,28 @@ const AppointmentDetail = () => {
   }, [id]);
 
   const statusBadge = (status) => {
-    const map = { queued: "badge-info", waiting: "badge-warning", in_progress: "badge-primary", "in-progress": "badge-primary", done: "badge-success", skipped: "badge-gray" };
-    return <span className={`badge ${map[status?.toLowerCase()] || "badge-gray"}`}>{status}</span>;
+    const s = status?.toLowerCase();
+    const map = {
+      queued: "badge-info",
+      waiting: "badge-warning",
+      in_progress: "badge-primary",
+      "in-progress": "badge-primary",
+      done: "badge-success",
+      skipped: "badge-gray",
+    };
+    const label = status || "—";
+    return <span className={`badge ${map[s] || "badge-gray"}`}>{label}</span>;
   };
 
-  if (loading) return <div className="loading-screen"><div className="spinner"></div><p>Loading...</p></div>;
-  if (error) return <div className="alert alert-error"><WarningAmberIcon fontSize="small" /> {error}</div>;
+  if (loading) {
+    return (
+      <div className="loading-screen">
+        <div className="spinner"></div>
+        <p>Loading appointment...</p>
+      </div>
+    );
+  }
+  if (error) return <div className="alert alert-error">{error}</div>;
 
   const apt = appointment;
 
@@ -42,15 +52,15 @@ const AppointmentDetail = () => {
     <div>
       <div className="page-header">
         <div>
-          <h1><EventNoteIcon style={{ verticalAlign: "middle", marginRight: 8 }} />Appointment Details</h1>
+          <h1>Appointment details</h1>
           <p>Appointment #{apt?.id || apt?._id || id}</p>
         </div>
-        <Link to="/appointments" className="btn btn-secondary"><ArrowBackIcon fontSize="small" /> Back</Link>
+        <Link to="/appointments" className="btn btn-secondary">Back to list</Link>
       </div>
 
       <div className="card" style={{ marginBottom: 20 }}>
         <div className="card-header">
-          <h3>Appointment Info</h3>
+          <h3>Appointment info</h3>
           {statusBadge(apt?.status)}
         </div>
         <div className="detail-grid">
@@ -74,7 +84,7 @@ const AppointmentDetail = () => {
       </div>
       <div className="card" style={{ marginBottom: 20 }}>
         <div className="card-header">
-          <h3><MedicationIcon style={{ verticalAlign: "middle", marginRight: 6, fontSize: 20 }} /> Prescription</h3>
+          <h3>Prescription</h3>
         </div>
         {apt?.prescription ? (
           <div>
@@ -112,14 +122,13 @@ const AppointmentDetail = () => {
           </div>
         ) : (
           <div className="empty-state" style={{ padding: 24 }}>
-            <InboxIcon style={{ fontSize: 32, color: "var(--gray-300)" }} />
-            <p>No prescription added yet</p>
+            <p>No prescription added yet.</p>
           </div>
         )}
       </div>
       <div className="card">
         <div className="card-header">
-          <h3><DescriptionIcon style={{ verticalAlign: "middle", marginRight: 6, fontSize: 20 }} /> Report</h3>
+          <h3>Report</h3>
         </div>
         {apt?.report ? (
           <div className="detail-grid">
@@ -144,8 +153,7 @@ const AppointmentDetail = () => {
           </div>
         ) : (
           <div className="empty-state" style={{ padding: 24 }}>
-            <InboxIcon style={{ fontSize: 32, color: "var(--gray-300)" }} />
-            <p>No report added yet</p>
+            <p>No report added yet.</p>
           </div>
         )}
       </div>

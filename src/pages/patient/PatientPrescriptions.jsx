@@ -1,8 +1,5 @@
 import { useState, useEffect } from "react";
 import api from "../../services/api";
-import MedicationIcon from "@mui/icons-material/Medication";
-import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import InboxIcon from "@mui/icons-material/Inbox";
 
 const PatientPrescriptions = () => {
   const [prescriptions, setPrescriptions] = useState([]);
@@ -23,23 +20,29 @@ const PatientPrescriptions = () => {
     fetch();
   }, []);
 
-  if (loading) return <div className="loading-screen"><div className="spinner"></div><p>Loading prescriptions...</p></div>;
+  if (loading) {
+    return (
+      <div className="loading-screen">
+        <div className="spinner"></div>
+        <p>Loading prescriptions...</p>
+      </div>
+    );
+  }
 
   return (
     <div>
       <div className="page-header">
         <div>
-          <h1><MedicationIcon style={{ verticalAlign: "middle", marginRight: 8 }} />My Prescriptions</h1>
+          <h1>My prescriptions</h1>
           <p>{prescriptions.length} prescription(s)</p>
         </div>
       </div>
 
-      {error && <div className="alert alert-error"><WarningAmberIcon fontSize="small" /> {error}</div>}
+      {error && <div className="alert alert-error">{error}</div>}
 
       {prescriptions.length === 0 ? (
         <div className="card">
           <div className="empty-state">
-            <div className="empty-icon"><InboxIcon style={{ fontSize: 48, color: "var(--gray-300)" }} /></div>
             <h3>No prescriptions yet</h3>
             <p>Your prescriptions will appear here after a doctor visit.</p>
           </div>
